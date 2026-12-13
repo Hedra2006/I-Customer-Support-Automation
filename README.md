@@ -8,7 +8,7 @@ it is sent** — especially for refunds, billing disputes and complaints.
 
 ![Dashboard](screenshots/dashboard.svg)
 
-## Verified in this build (2026-12-13)
+## Verified in this build 
 - **16/16 tests pass** (`python3 -m unittest discover -s tests -v`) — see `docs/TEST_RESULTS.md`.
 - **FastAPI app verified** with TestClient: `/health`, ticket creation (Billing → Billing Team), analytics.
 - **React + TypeScript + Tailwind frontend builds** (`npm run build`: 33 modules, dist generated).
