@@ -1,0 +1,2 @@
+export type Ticket={id:string;subject:string;category:string;priority:string;sentiment:string;status:string;department:string;customer_name:string;customer_email?:string;messages?:any[];analysis?:any};
+export type Analytics={total_tickets:number;open_tickets:number;resolved_tickets:number;critical_tickets:number;by_category:Record<string,number>;by_priority:Record<string,number>;by_sentiment:Record<string,number>};

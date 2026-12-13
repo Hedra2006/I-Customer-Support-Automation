@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<rect width="1200" height="675" fill="#f6f7fb"/><rect width="1200" height="110" fill="#111827"/>
+<text x="48" y="52" font-family="sans-serif" font-size="34" font-weight="bold" fill="white">AI Customer Support Automation</text>
+<text x="48" y="86" font-family="sans-serif" font-size="18" fill="#cbd5e1">Classification · Sentiment · Priority · Routing · Human-approved replies</text>
+<g font-family="sans-serif">
+<rect x="48" y="140" width="250" height="110" rx="16" fill="white"/><text x="72" y="180" fill="#667085">Total tickets</text><text x="72" y="228" font-size="42" font-weight="bold">5</text>
+<rect x="330" y="140" width="250" height="110" rx="16" fill="white"/><text x="354" y="180" fill="#667085">Open</text><text x="354" y="228" font-size="42" font-weight="bold">5</text>
+<rect x="612" y="140" width="250" height="110" rx="16" fill="white"/><text x="636" y="180" fill="#667085">Resolved</text><text x="636" y="228" font-size="42" font-weight="bold">0</text>
+<rect x="894" y="140" width="250" height="110" rx="16" fill="white"/><text x="918" y="180" fill="#667085">Critical</text><text x="918" y="228" font-size="42" font-weight="bold">0</text>
+<rect x="48" y="290" width="540" height="150" rx="16" fill="white"/>
+<text x="72" y="332" font-weight="bold">Refund Requests · Frustrated · High</text>
+<text x="72" y="368" fill="#475467">Mona Ali → Billing Team · human approval required</text>
+<rect x="48" y="470" width="540" height="150" rx="16" fill="white"/>
+<text x="72" y="512" font-weight="bold">Technical Support · Neutral · Medium</text>
+<text x="72" y="548" fill="#475467">Omar Khaled → Technical Support · KB-grounded draft</text>
+<rect x="628" y="290" width="516" height="330" rx="16" fill="white"/>
+<text x="656" y="332" font-weight="bold">Suggested reply (human approval)</text>
+<text x="656" y="374" fill="#475467">Based on our help articles: refund requests</text>
+<text x="656" y="404" fill="#475467">are reviewed by the Billing Team…</text>
+<rect x="656" y="520" width="200" height="52" rx="10" fill="#4f46e5"/>
+<text x="688" y="554" fill="white" font-weight="bold">Approve &amp; send</text>
+</g></svg>

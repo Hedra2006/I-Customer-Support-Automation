@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment: {POSTGRES_DB: support, POSTGRES_USER: support, POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-support_dev_password}}
+    volumes: [pgdata:/var/lib/postgresql/data, ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql, ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql]
+    ports: ["5432:5432"]
+    healthcheck: {test: ["CMD-SHELL","pg_isready -U support"], interval: 5s, timeout: 3s, retries: 10}
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://support:${POSTGRES_PASSWORD:-support_dev_password}@db:5432/support
+      DEMO_MODE: ${DEMO_MODE:-true}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      ADMIN_API_TOKEN: ${ADMIN_API_TOKEN:-demo-admin-token}
+      AGENT_API_TOKEN: ${AGENT_API_TOKEN:-demo-agent-token}
+    ports: ["8000:8000"]
+    depends_on: {db: {condition: service_healthy}}
+  frontend:
+    build: ./frontend
+    ports: ["5173:5173"]
+    depends_on: [backend]
+  n8n:
+    image: n8nio/n8n:latest
+    environment:
+      BACKEND_URL: http://backend:8000
+      AGENT_API_TOKEN: ${AGENT_API_TOKEN:-demo-agent-token}
+      TELEGRAM_ADMIN_CHAT_ID: ${TELEGRAM_ADMIN_CHAT_ID:-}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-change-me-in-production}
+    ports: ["5678:5678"]
+    volumes: [n8ndata:/home/node/.n8n]
+    depends_on: [backend]
+volumes: {pgdata: {}, n8ndata: {}}
